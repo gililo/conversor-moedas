@@ -1,0 +1,272 @@
+/* Importa as fontes do Google Fonts */
+@import url('https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Mono:wght@300;400;500&display=swap');
+
+/* Reset básico */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background: #0a0a0a;
+  min-height: 100vh;
+  font-family: 'DM Mono', monospace;
+  color: #f0ede6;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Container principal */
+.app {
+  width: 100%;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem;
+  background:#0a0a0a;
+}
+
+/* Card central */
+.card {
+  width: 100%;
+  max-width: 520px;
+  background: rgba(255,255,255,0.03);
+  border: 1px solid rgba(212, 175, 55, 0.15);
+  border-radius: 2px;
+  padding: 3rem;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Linha dourada no topo do card */
+.card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(212,175,55,0.6), transparent);
+}
+
+.header {
+  margin-bottom: 1.0rem;
+}
+
+.label-tag {
+  font-size: 0.7rem;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: #d4af37;
+  margin-bottom: 0.5rem;
+  display: block;
+  opacity: 0.8;
+}
+
+.title {
+  font-family: 'DM Serif Display', serif;
+  font-size: 2.4rem;
+  line-height: 1.1;
+  color: #f0ede6;
+  font-style: italic;
+}
+
+.title em {
+  font-style: normal;
+  color: #d4af37;
+}
+
+.divider {
+  width: 2rem;
+  height: 1px;
+  background: rgba(212,175,55,0.4);
+  margin: 1.5rem 0;
+}
+
+.field-label {
+  font-size: 0.7rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: rgba(240, 237, 230, 0.4);
+  margin-bottom: 0.5rem;
+  display: block;
+}
+
+.input-row {
+  display: flex;
+  gap: 0.75rem;
+  margin-bottom: 1.25rem;
+  align-items: stretch;
+}
+
+.amount-input {
+  flex: 1;
+  background: rgba(255,255,255,0.04);
+  border: 1px solid rgba(255,255,255,0.08);
+  color: #f0ede6;
+  font-family: 'DM Mono', monospace;
+  font-size: 1.0rem;
+  font-weight: 300;
+  padding: 0.9rem 1rem;
+  outline: none;
+  border-radius: 2px;
+  transition: border-color 0.2s;
+  min-width: 0;
+}
+
+.amount-input:focus {
+  border-color: rgba(212,175,55,0.4);
+}
+
+.amount-input::placeholder {
+  color: rgba(240,237,230,0.2);
+}
+
+.select-wrap {
+  position: relative;
+}
+
+.currency-select {
+  background: rgba(255,255,255,0.04);
+  border: 1px solid rgba(255,255,255,0.08);
+  color: #f0ede6;
+  font-family: 'DM Mono', monospace;
+  font-size: 1.0rem;
+  padding: 0.9rem 2.2rem 0.9rem 0.9rem;
+  outline: none;
+  cursor: pointer;
+  border-radius: 2px;
+  transition: border-color 0.2s;
+  appearance: none;
+  -webkit-appearance: none;
+  min-width: 90px;
+}
+
+.currency-select:focus {
+  border-color: rgba(212,175,55,0.4);
+}
+
+.select-arrow {
+  position: absolute;
+  right: 0.6rem;
+  top: 50%;
+  transform: translateY(-50%);
+  pointer-events: none;
+  color: rgba(212,175,55,0.5);
+  font-size: 0.6rem;
+}
+
+.swap-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0.5rem auto 1.25rem;
+  background: none;
+  border: 1px solid rgba(212,175,55,0.2);
+  color: #d4af37;
+  font-size: 1.5rem;
+  width: 2.4rem;
+  height: 2.4rem;
+  border-radius: 50%;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.swap-btn:hover {
+  background: rgba(212,175,55,0.1);
+  border-color: rgba(212,175,55,0.5);
+  transform: rotate(180deg);
+}
+
+.convert-btn {
+  width: 100%;
+  padding: 1rem;
+  background: #d4af37;
+  color: #0a0a0a;
+  border: none;
+  font-family: 'DM Mono', monospace;
+  font-size: 1.0rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  cursor: pointer;
+  border-radius: 2px;
+  transition: all 0.2s;
+  font-weight: 500;
+  margin-top: 1rem;
+}
+
+.convert-btn:hover:not(:disabled) {
+  background: #e6c84a;
+}
+
+.convert-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* Box que exibe o resultado */
+.result-box {
+  margin-top: 1.5rem;
+  padding: 1.5rem;
+  background: rgba(212,175,55,0.05);
+  border: 1px solid rgba(212,175,55,0.4);
+  border-radius: 2px;
+  animation: fadeIn 0.4s ease;
+}
+
+/* Animação de entrada do resultado */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.result-from {
+  font-size: 0.65rem;
+  letter-spacing: 0.15em;
+  color: rgba(240,237,230,0.4);
+  text-transform: uppercase;
+  margin-bottom: 0.3rem;
+}
+
+.result-amount {
+  font-family: 'DM Serif Display', serif;
+  font-size: 2.3rem;
+  color: #d4af37;
+  line-height: 1;
+  margin-bottom: 0.4rem;
+}
+
+.result-meta {
+  font-size: 0.65rem;
+  color: rgba(240,237,230,0.35);
+  letter-spacing: 0.05em;
+}
+
+.error-msg {
+  margin-top: 1rem;
+  font-size: 0.7rem;
+  color: #e07070;
+  letter-spacing: 0.05em;
+  text-align: center;
+}
+
+/* Animação dos "..." durante o loading */
+.loading-dots::after {
+  content: '...';
+  animation: dots 1s infinite;
+}
+
+@keyframes dots {
+  0%,  33% { content: '.';   }
+  34%, 66% { content: '..';  }
+  67%,100% { content: '...'; }
+}
+
+.rate-info {
+  margin-top: 1rem;
+  font-size: 0.6rem;
+  color: rgba(240,237,230,0.25);
+  letter-spacing: 0.08em;
+  text-align: center;
+}
