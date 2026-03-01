@@ -1,70 +1,69 @@
-# Getting Started with Create React App
+# 💱 Conversor de Moedas
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+Conversor de moedas em tempo real com React, consumindo a ExchangeRate-API.
 
-## Available Scripts
+🔗 Ver demo ao vivo ← (https://conversor-moedas-black-and-yellow.vercel.app/)
 
-In the project directory, you can run:
+## 📸 Preview
 
-### `npm start`
+<img width="520" alt="image" src="https://github.com/user-attachments/assets/d1671f90-0398-4248-8bc7-d95fe523cd6d" />
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+## ✨ Funcionalidades
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+- Conversão em tempo real entre 10 moedas
+- Botão para inverter moedas rapidamente
+- Exibe a taxa de câmbio utilizada
+- Exibe o horário da última cotação
+- Tratamento de erros e estado de loading
 
-### `npm test`
+## 🌍 Moedas disponíveis
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+USD · BRL · EUR · GBP · JPY · CAD · AUD · CHF · CNY · ARS
 
-### `npm run build`
+## 🛠️ Tecnologias
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+- [React](https://reactjs.org/)
+- [ExchangeRate-API](https://www.exchangerate-api.com/) — API pública e gratuita
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+---
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+## 📁 Estrutura do projeto
 
-### `npm run eject`
+```
+src/
+├── components/
+│   └── CurrencyConverter.jsx  # Componente principal
+├── data/
+│   └── currencies.js          # Lista de moedas
+├── services/
+│   └── api.js                 # Comunicação com a API
+├── styles/
+│   └── CurrencyConverter.css  # Estilos
+└── App.js
+```
 
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
+---
 
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+## 🚀 Como rodar localmente
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
+```bash
+# Clone o repositório
+git clone https://github.com/gililo/conversor-moedas.git
 
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
+# Entre na pasta
+cd conversor-moedas
 
-## Learn More
+# Instale as dependências
+npm install
 
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
+# Rode o projeto
+npm start
+```
 
-To learn React, check out the [React documentation](https://reactjs.org/).
+O app abrirá em `http://localhost:3000`.
 
-### Code Splitting
+---
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
+## 👤 Autor
 
-### Analyzing the Bundle Size
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
-
-### Making a Progressive Web App
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
-
-### Advanced Configuration
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
-
-### Deployment
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
-
-### `npm run build` fails to minify
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+Feito por [gililo](https://github.com/gililo)
